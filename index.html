@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LUROK Business Group — Consultoría empresarial, contable y tributaria</title>
+<meta name="description" content="Constituimos, estructuramos y mantenemos tu empresa en Estados Unidos. Contabilidad, impuestos y cumplimiento para emprendedores e inversionistas internacionales, incluso no residentes.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Hanken+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0A130F; --bg-2:#0D1812; --surface:#10211A; --surface-2:#15291F;
+    --gold:#C9A961; --gold-bright:#E6CF94; --green:#2E7856;
+    --text:#ECE9E0; --muted:#94A096;
+    --line:rgba(201,169,97,.16); --line-soft:rgba(236,233,224,.08);
+    --max:1180px; --ease:cubic-bezier(.22,1,.36,1);
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--text);font-family:"Hanken Grotesk",sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden;cursor:none}
+  ::selection{background:var(--gold);color:var(--bg)}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 28px}
+  h1,h2,h3{font-family:"Fraunces",serif;font-weight:400;line-height:1.05;letter-spacing:-.01em}
+  .serif-i{font-style:italic;color:var(--gold-bright)}
+
+  /* shimmer gradient text */
+  .shimmer{
+    background:linear-gradient(100deg,var(--gold-bright) 0%,var(--gold) 25%,#fff7e6 45%,var(--gold) 65%,var(--gold-bright) 100%);
+    background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;
+    animation:shim 6s linear infinite;
+  }
+  @keyframes shim{0%{background-position:200% 0}100%{background-position:-50% 0}}
+
+  /* cursor glow */
+  .cursor{position:fixed;top:0;left:0;width:26px;height:26px;border:1.5px solid var(--gold);border-radius:50%;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);transition:width .25s,height .25s,background .25s,border-color .25s;mix-blend-mode:difference}
+  .cursor-dot{position:fixed;top:0;left:0;width:5px;height:5px;background:var(--gold-bright);border-radius:50%;pointer-events:none;z-index:9999;transform:translate(-50%,-50%)}
+  .cursor.big{width:60px;height:60px;background:rgba(201,169,97,.12);border-color:transparent}
+  @media(max-width:900px){body{cursor:auto}.cursor,.cursor-dot{display:none}}
+
+  /* scroll progress */
+  .progress{position:fixed;top:0;left:0;height:2px;width:0;background:linear-gradient(90deg,var(--green),var(--gold),var(--gold-bright));z-index:60;box-shadow:0 0 12px rgba(201,169,97,.6)}
+
+  /* grain + particles */
+  .grain{position:fixed;inset:0;z-index:1;pointer-events:none;opacity:.05;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+  #particles{position:fixed;inset:0;z-index:1;pointer-events:none;opacity:.6}
+
+  /* nav */
+  header{position:fixed;top:0;left:0;right:0;z-index:50;transition:all .4s var(--ease)}
+  header.scrolled{background:rgba(10,19,15,.78);backdrop-filter:blur(14px);border-bottom:1px solid var(--line-soft)}
+  nav{display:flex;align-items:center;justify-content:space-between;height:78px;max-width:var(--max);margin:0 auto;padding:0 28px}
+  .logo{display:flex;align-items:center;gap:11px;font-family:"Fraunces",serif;font-size:21px;letter-spacing:.04em;font-weight:500}
+  .logo svg{width:30px;height:30px}
+  .logo svg path,.logo svg rect{stroke-dasharray:120;stroke-dashoffset:120;animation:draw 1.6s var(--ease) forwards}
+  .logo svg path:nth-child(3){animation-delay:.4s}
+  @keyframes draw{to{stroke-dashoffset:0}}
+  .logo b{font-weight:500}.logo span{color:var(--gold)}
+  .nav-links{display:flex;gap:34px;align-items:center}
+  .nav-links a{font-size:14.5px;color:var(--muted);transition:color .25s;position:relative}
+  .nav-links a::after{content:"";position:absolute;left:0;bottom:-6px;width:0;height:1px;background:var(--gold);transition:width .3s var(--ease)}
+  .nav-links a:hover{color:var(--text)}.nav-links a:hover::after{width:100%}
+  .btn{position:relative;display:inline-flex;align-items:center;gap:9px;font-size:14.5px;font-weight:500;padding:12px 22px;border-radius:2px;transition:all .3s var(--ease);border:none;font-family:"Hanken Grotesk";letter-spacing:.01em;overflow:hidden}
+  .btn-gold{background:var(--gold);color:#10110C}
+  .btn-gold::before{content:"";position:absolute;top:0;left:-120%;width:60%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-20deg);transition:left .6s var(--ease)}
+  .btn-gold:hover::before{left:140%}
+  .btn-gold:hover{transform:translateY(-2px);box-shadow:0 14px 34px -10px rgba(201,169,97,.6)}
+  .btn-ghost{background:transparent;color:var(--text);border:1px solid var(--line)}
+  .btn-ghost:hover{border-color:var(--gold);color:var(--gold-bright);box-shadow:0 0 0 4px rgba(201,169,97,.08)}
+  .nav-cta{display:flex;gap:12px;align-items:center}
+
+  /* hero */
+  .hero{position:relative;min-height:100vh;display:flex;align-items:center;overflow:hidden;z-index:2}
+  .hero-bg{position:absolute;inset:0;z-index:0}
+  .aurora{position:absolute;border-radius:50%;filter:blur(80px);opacity:.6;mix-blend-mode:screen;will-change:transform}
+  .a1{width:700px;height:700px;background:radial-gradient(circle,rgba(201,169,97,.5),transparent 65%);top:-180px;right:-120px;animation:drift1 18s ease-in-out infinite}
+  .a2{width:600px;height:600px;background:radial-gradient(circle,rgba(46,120,86,.6),transparent 65%);bottom:-200px;left:-140px;animation:drift2 22s ease-in-out infinite}
+  .a3{width:460px;height:460px;background:radial-gradient(circle,rgba(201,169,97,.3),transparent 70%);top:38%;left:42%;animation:drift3 26s ease-in-out infinite}
+  @keyframes drift1{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(-70px,60px) scale(1.18)}}
+  @keyframes drift2{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(80px,-50px) scale(1.15)}}
+  @keyframes drift3{0%,100%{transform:translate(0,0) scale(1)}33%{transform:translate(-50px,-40px) scale(1.2)}66%{transform:translate(40px,40px) scale(.9)}}
+  .ring{position:absolute;top:50%;left:55%;width:760px;height:760px;border:1px solid var(--line-soft);border-radius:50%;transform:translate(-50%,-50%);animation:spin 40s linear infinite}
+  .ring::before{content:"";position:absolute;inset:60px;border:1px solid rgba(201,169,97,.06);border-radius:50%}
+  .ring::after{content:"";position:absolute;top:-4px;left:50%;width:8px;height:8px;background:var(--gold);border-radius:50%;box-shadow:0 0 16px var(--gold)}
+  @keyframes spin{to{transform:translate(-50%,-50%) rotate(360deg)}}
+  .conic{position:absolute;top:50%;left:55%;width:560px;height:560px;transform:translate(-50%,-50%);border-radius:50%;background:conic-gradient(from 0deg,transparent,rgba(201,169,97,.14),transparent 40%);animation:spin 14s linear infinite;filter:blur(8px)}
+  .grid-lines{position:absolute;inset:0;background-image:linear-gradient(var(--line-soft) 1px,transparent 1px),linear-gradient(90deg,var(--line-soft) 1px,transparent 1px);background-size:64px 64px;mask-image:radial-gradient(circle at 58% 42%,#000 0%,transparent 75%);opacity:.5;animation:gridfloat 20s ease-in-out infinite}
+  @keyframes gridfloat{0%,100%{background-position:0 0}50%{background-position:32px 32px}}
+  .hero-vign{position:absolute;inset:0;background:radial-gradient(ellipse at 58% 38%,transparent 28%,var(--bg) 92%)}
+
+  .hero-inner{position:relative;z-index:2;width:100%;padding-top:60px}
+  .eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:12.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);margin-bottom:30px}
+  .eyebrow::before{content:"";width:30px;height:1px;background:var(--gold);animation:grow 1s var(--ease) .3s both}
+  @keyframes grow{from{width:0}to{width:30px}}
+  .eyebrow .dot{width:7px;height:7px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 0 rgba(201,169,97,.6);animation:beat 2s ease-in-out infinite}
+  @keyframes beat{0%,100%{box-shadow:0 0 0 0 rgba(201,169,97,.5)}50%{box-shadow:0 0 0 7px rgba(201,169,97,0)}}
+  .hero h1{font-size:clamp(40px,6.4vw,82px);max-width:14ch;margin-bottom:26px;font-weight:300}
+  .hero h1 .word{display:inline-block;opacity:0;transform:translateY(40px) rotateX(-40deg);transform-origin:bottom;animation:wordin .9s var(--ease) forwards}
+  @keyframes wordin{to{opacity:1;transform:none}}
+  .hero p.lead{font-size:clamp(16.5px,1.7vw,20px);color:var(--muted);max-width:54ch;margin-bottom:38px;line-height:1.65}
+  .hero-cta{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+  .trust-row{display:flex;gap:30px;margin-top:54px;flex-wrap:wrap}
+  .trust-row .ti{display:flex;align-items:center;gap:9px;font-size:13.5px;color:var(--muted);transition:.3s}
+  .trust-row .ti:hover{color:var(--text)}
+  .trust-row svg{width:17px;height:17px;color:var(--gold);flex-shrink:0}
+
+  /* marquee */
+  .marquee{position:relative;z-index:2;border-top:1px solid var(--line-soft);border-bottom:1px solid var(--line-soft);background:var(--bg-2);overflow:hidden;padding:18px 0;white-space:nowrap;display:flex}
+  .marquee .track{display:inline-flex;gap:54px;padding-right:54px;animation:scroll 26s linear infinite;flex-shrink:0}
+  .marquee span{font-family:"Fraunces",serif;font-style:italic;font-size:18px;color:var(--muted);display:inline-flex;align-items:center;gap:54px}
+  .marquee span::after{content:"◆";color:var(--gold);font-style:normal;font-size:9px}
+  @keyframes scroll{to{transform:translateX(-100%)}}
+
+  /* reveal */
+  .reveal{opacity:0;transform:translateY(34px) scale(.98);filter:blur(8px);transition:all 1.1s var(--ease)}
+  .reveal.in{opacity:1;transform:none;filter:none}
+  .reveal.left{transform:translateX(-40px)}.reveal.right{transform:translateX(40px)}
+  .d1{transition-delay:.1s}.d2{transition-delay:.2s}.d3{transition-delay:.3s}.d4{transition-delay:.4s}.d5{transition-delay:.5s}
+
+  section{position:relative;z-index:2}
+  .sec{padding:120px 0;position:relative;overflow:hidden}
+  .sec-glow{position:absolute;width:500px;height:500px;border-radius:50%;filter:blur(100px);opacity:.4;pointer-events:none}
+  .sec-head{max-width:62ch;margin-bottom:64px}
+  .kicker{font-size:12.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);margin-bottom:20px;display:flex;align-items:center;gap:10px}
+  .kicker::before{content:"";width:24px;height:1px;background:var(--gold)}
+  .sec h2{font-size:clamp(30px,4vw,50px);font-weight:300;margin-bottom:22px}
+  .sec-head p{color:var(--muted);font-size:17px;line-height:1.7}
+  .divider{height:1px;max-width:var(--max);margin:0 auto;background:linear-gradient(90deg,transparent,var(--line),transparent);position:relative;overflow:hidden}
+  .divider::after{content:"";position:absolute;top:0;left:0;width:120px;height:100%;background:linear-gradient(90deg,transparent,var(--gold-bright),transparent);animation:sweep 5s ease-in-out infinite}
+  @keyframes sweep{0%{left:-120px}100%{left:100%}}
+
+  /* problem */
+  .problem{background:var(--bg-2)}
+  .prob-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:70px;align-items:center}
+  .prob-statement{font-family:"Fraunces",serif;font-size:clamp(24px,3vw,34px);font-weight:300;line-height:1.3}
+  .prob-list{display:flex;flex-direction:column;gap:2px}
+  .prob-item{padding:22px 0;border-top:1px solid var(--line-soft);display:flex;gap:18px;align-items:flex-start;transition:.4s var(--ease)}
+  .prob-item:last-child{border-bottom:1px solid var(--line-soft)}
+  .prob-item:hover{padding-left:12px}
+  .prob-item:hover .x{color:var(--gold-bright)}
+  .prob-item .x{color:var(--gold);font-family:"Fraunces",serif;font-size:15px;font-style:italic;flex-shrink:0;padding-top:2px;transition:.3s}
+  .prob-item p{color:var(--muted);font-size:15.5px}.prob-item p b{color:var(--text);font-weight:500}
+
+  /* services */
+  .pillars{display:flex;flex-direction:column;gap:18px}
+  .pillar{position:relative;border:1px solid var(--line-soft);border-radius:4px;overflow:hidden;background:linear-gradient(180deg,var(--surface),var(--bg-2));transition:all .45s var(--ease)}
+  .pillar::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:linear-gradient(var(--gold),var(--green));transform:scaleY(0);transform-origin:top;transition:transform .45s var(--ease)}
+  .pillar:hover{border-color:var(--line);transform:translateX(6px);box-shadow:-12px 0 40px -20px rgba(201,169,97,.4)}
+  .pillar:hover::before{transform:scaleY(1)}
+  .pillar-top{display:flex;align-items:center;gap:22px;padding:30px 34px}
+  .pillar-num{font-family:"Fraunces",serif;font-style:italic;font-size:22px;color:var(--gold);width:46px;flex-shrink:0;transition:.4s}
+  .pillar:hover .pillar-num{transform:scale(1.25);color:var(--gold-bright)}
+  .pillar-top h3{font-size:23px;font-weight:400}
+  .pillar-top .pd{color:var(--muted);font-size:14.5px;margin-top:5px}
+  .pillar-svcs{display:flex;flex-wrap:wrap;gap:10px;padding:0 34px 30px 102px}
+  .chip{font-size:13px;color:var(--text);background:var(--surface-2);border:1px solid var(--line-soft);padding:8px 15px;border-radius:100px;transition:.3s}
+  .chip:hover{border-color:var(--gold);color:var(--gold-bright);transform:translateY(-3px);box-shadow:0 8px 18px -8px rgba(201,169,97,.5)}
+
+  /* process */
+  .process{background:var(--bg-2)}
+  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:30px}
+  .step{position:relative;padding-top:8px}
+  .step::before{content:"";position:absolute;top:0;left:0;width:7px;height:7px;border-radius:50%;background:var(--gold);box-shadow:0 0 12px var(--gold)}
+  .step-n{font-family:"Fraunces",serif;font-size:15px;color:var(--gold);letter-spacing:.1em;margin-bottom:20px;display:flex;align-items:center;gap:12px;padding-top:18px}
+  .step-n::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--line),transparent)}
+  .step h3{font-size:20px;font-weight:400;margin-bottom:12px;transition:.3s}
+  .step:hover h3{color:var(--gold-bright)}
+  .step p{color:var(--muted);font-size:14.5px}
+
+  /* why / stats */
+  .why-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
+  .stats{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line-soft);border:1px solid var(--line-soft);border-radius:4px;overflow:hidden}
+  .stat{background:var(--bg);padding:38px 32px;position:relative;transition:.4s;overflow:hidden}
+  .stat::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 120%,rgba(201,169,97,.18),transparent 60%);opacity:0;transition:.4s}
+  .stat:hover{background:var(--bg-2)}.stat:hover::after{opacity:1}
+  .stat .num{font-family:"Fraunces",serif;font-size:46px;font-weight:300;color:var(--gold-bright);line-height:1;margin-bottom:12px;text-shadow:0 0 30px rgba(201,169,97,.3)}
+  .stat .lbl{color:var(--muted);font-size:14px}
+  .why-points{display:flex;flex-direction:column;gap:26px}
+  .why-point{display:flex;gap:16px}
+  .why-point .ico{width:38px;height:38px;border:1px solid var(--line);border-radius:3px;display:grid;place-items:center;flex-shrink:0;color:var(--gold);transition:.4s var(--ease)}
+  .why-point:hover .ico{background:var(--gold);color:var(--bg);transform:rotate(-8deg) scale(1.1)}
+  .why-point .ico svg{width:18px;height:18px}
+  .why-point h3{font-size:17.5px;font-weight:500;font-family:"Hanken Grotesk";margin-bottom:5px}
+  .why-point p{color:var(--muted);font-size:14.5px}
+
+  /* mission / vision */
+  .mv{background:var(--bg-2)}
+  .mv-grid{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line-soft);border:1px solid var(--line-soft);border-radius:4px;overflow:hidden}
+  .mv-card{background:var(--bg);padding:56px 50px;position:relative;transition:.4s;overflow:hidden}
+  .mv-card::before{content:"";position:absolute;top:-50%;right:-30%;width:300px;height:300px;background:radial-gradient(circle,rgba(201,169,97,.1),transparent 70%);transition:.6s var(--ease)}
+  .mv-card:hover::before{transform:scale(1.6)}
+  .mv-card .tag{font-family:"Fraunces",serif;font-style:italic;color:var(--gold);font-size:17px;margin-bottom:24px;position:relative}
+  .mv-card p{font-family:"Fraunces",serif;font-size:clamp(20px,2.2vw,26px);font-weight:300;line-height:1.45;position:relative}
+
+  /* cta */
+  .cta-band{padding:130px 0;text-align:center;position:relative;overflow:hidden}
+  .cta-band .aurora.c1{width:640px;height:640px;background:radial-gradient(circle,rgba(201,169,97,.35),transparent 65%);top:-200px;left:50%;transform:translateX(-50%);animation:pulse 9s ease-in-out infinite}
+  .cta-band .aurora.c2{width:420px;height:420px;background:radial-gradient(circle,rgba(46,120,86,.45),transparent 65%);bottom:-160px;left:30%;animation:drift2 16s ease-in-out infinite}
+  @keyframes pulse{0%,100%{opacity:.4;transform:translateX(-50%) scale(1)}50%{opacity:.75;transform:translateX(-50%) scale(1.15)}}
+  .cta-band h2{font-size:clamp(32px,5vw,60px);font-weight:300;max-width:18ch;margin:0 auto 24px;position:relative}
+  .cta-band p{color:var(--muted);font-size:18px;max-width:50ch;margin:0 auto 40px;position:relative}
+  .cta-band .hero-cta{justify-content:center;position:relative}
+  .cta-note{margin-top:26px;font-size:13.5px;color:var(--muted);position:relative}
+
+  footer{background:var(--bg);border-top:1px solid var(--line-soft);padding:70px 0 40px}
+  .foot-grid{display:grid;grid-template-columns:1.6fr 1fr 1fr;gap:50px;margin-bottom:54px}
+  .foot-grid p{color:var(--muted);font-size:14.5px;max-width:38ch;margin-top:18px}
+  .foot-col h4{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin-bottom:20px;font-weight:600}
+  .foot-col a{display:block;color:var(--muted);font-size:14.5px;margin-bottom:12px;transition:.25s}
+  .foot-col a:hover{color:var(--text);padding-left:5px}
+  .foot-bottom{border-top:1px solid var(--line-soft);padding-top:28px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:14px;color:var(--muted);font-size:13px}
+
+  @media(max-width:900px){
+    .nav-links{display:none}.nav-cta .btn-ghost{display:none}
+    .prob-grid,.why-grid,.mv-grid,.foot-grid{grid-template-columns:1fr;gap:44px}
+    .steps{grid-template-columns:1fr 1fr;gap:40px 30px}
+    .sec{padding:84px 0}.pillar-svcs{padding-left:34px}.mv-card{padding:42px 34px}
+    .ring,.conic{display:none}
+  }
+  @media(max-width:560px){.steps,.stats{grid-template-columns:1fr}.hero-cta .btn{flex:1;justify-content:center}.pillar-top{flex-wrap:wrap;gap:12px;padding:24px}.pillar-num{width:auto}}
+  @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none;filter:none}}
+</style>
+</head>
+<body>
+<div class="progress" id="progress"></div>
+<div class="cursor" id="cursor"></div>
+<div class="cursor-dot" id="cursorDot"></div>
+<div class="grain"></div>
+<canvas id="particles"></canvas>
+
+<header id="header">
+  <nav>
+    <a href="#top" class="logo">
+      <svg viewBox="0 0 40 40" fill="none"><rect x="1" y="1" width="38" height="38" rx="3" stroke="#C9A961" stroke-width="1.3"/><path d="M13 11V29H27" stroke="#C9A961" stroke-width="1.6" stroke-linecap="square"/><path d="M27 11L20 20" stroke="#E6CF94" stroke-width="1.6" stroke-linecap="round"/></svg>
+      <b>LU<span>R</span>OK</b>
+    </a>
+    <div class="nav-links">
+      <a href="#servicios">Servicios</a><a href="#proceso">Proceso</a><a href="#nosotros">Nosotros</a><a href="#contacto">Contacto</a>
+    </div>
+    <div class="nav-cta">
+      <a href="#servicios" class="btn btn-ghost">Ver servicios</a>
+      <a href="#contacto" class="btn btn-gold">Agenda tu consulta</a>
+    </div>
+  </nav>
+</header>
+
+<a id="top"></a>
+<section class="hero">
+  <div class="hero-bg" id="heroBg">
+    <div class="grid-lines"></div>
+    <div class="conic" data-depth="0.4"></div>
+    <div class="ring" data-depth="0.3"></div>
+    <div class="aurora a1" data-depth="0.6"></div>
+    <div class="aurora a2" data-depth="0.8"></div>
+    <div class="aurora a3" data-depth="0.5"></div>
+    <div class="hero-vign"></div>
+  </div>
+  <div class="wrap hero-inner">
+    <span class="eyebrow"><span class="dot"></span>Consultoría empresarial · Contable · Tributaria</span>
+    <h1 id="heroTitle">Tu empresa en Estados Unidos, <span class="serif-i shimmer">estructurada, en regla</span> y lista para crecer.</h1>
+    <p class="lead reveal in d3">Constituimos, organizamos y mantenemos negocios para emprendedores e inversionistas internacionales —incluso sin ser residentes en EE. UU.— con contabilidad precisa, cumplimiento normativo y estrategia financiera de principio a fin.</p>
+    <div class="hero-cta reveal in d4">
+      <a href="#contacto" class="btn btn-gold">Agenda una consulta gratuita →</a>
+      <a href="#servicios" class="btn btn-ghost">Conocer nuestros servicios</a>
+    </div>
+    <div class="trust-row reveal in d5">
+      <div class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 12l2 2 4-4"/><circle cx="12" cy="12" r="9"/></svg> Estructuras en los 50 estados</div>
+      <div class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg> Atención bilingüe</div>
+      <div class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l8 4v6c0 5-3.5 8-8 10-4.5-2-8-5-8-10V6z"/></svg> Cumplimiento normativo 360°</div>
+    </div>
+  </div>
+</section>
+
+<div class="marquee" id="marquee">
+  <div class="track">
+    <span>Tax Returns</span><span>Constitución de empresas LLC</span><span>Libros contables</span><span>Mailbox comercial EE. UU.</span><span>Planificación fiscal</span><span>Asesoría para no residentes</span><span>Cumplimiento normativo</span>
+  </div>
+</div>
+
+<section class="sec problem">
+  <div class="sec-glow" style="background:rgba(46,120,86,.5);top:-100px;right:-100px"></div>
+  <div class="wrap">
+    <div class="prob-grid">
+      <div>
+        <div class="kicker reveal">El costo de operar sin estructura</div>
+        <p class="prob-statement reveal d1">Un negocio mal constituido no se nota el primer día. Se nota cuando llega <span class="serif-i">una multa, una auditoría o una oportunidad que no puedes tomar.</span></p>
+      </div>
+      <div class="prob-list reveal right d2">
+        <div class="prob-item"><span class="x">01</span><p><b>Libros desordenados</b> que convierten cada temporada de impuestos en una emergencia.</p></div>
+        <div class="prob-item"><span class="x">02</span><p><b>Declaraciones presentadas a destiempo</b> o con errores que generan sanciones evitables.</p></div>
+        <div class="prob-item"><span class="x">03</span><p><b>Estructuras improvisadas en EE. UU.</b> sin la documentación que exige el banco o el inversionista.</p></div>
+        <div class="prob-item"><span class="x">04</span><p><b>Decisiones a ciegas</b>, sin un aliado que traduzca los números en estrategia.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+<div class="divider"></div>
+
+<section class="sec" id="servicios">
+  <div class="sec-glow" style="background:rgba(201,169,97,.35);bottom:-100px;left:-120px"></div>
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="kicker reveal">Soluciones integrales</div>
+      <h2 class="reveal d1">Todo lo que tu empresa necesita, <span class="serif-i">bajo un mismo techo.</span></h2>
+      <p class="reveal d2">Desde la constitución hasta el cierre fiscal del año: un solo equipo, una sola conversación, cero piezas sueltas.</p>
+    </div>
+    <div class="pillars">
+      <div class="pillar reveal"><div class="pillar-top"><div class="pillar-num">I</div><div><h3>Contabilidad &amp; finanzas</h3><div class="pd">Tus números, ordenados y al día, todo el año.</div></div></div><div class="pillar-svcs"><span class="chip">Consultoría contable y financiera</span><span class="chip">Gestión contable integral</span><span class="chip">Elaboración y mantenimiento de libros contables</span><span class="chip">Organización de registros financieros</span></div></div>
+      <div class="pillar reveal d1"><div class="pillar-top"><div class="pillar-num">II</div><div><h3>Impuestos &amp; planificación fiscal</h3><div class="pd">Cumple, optimiza y duerme tranquilo.</div></div></div><div class="pillar-svcs"><span class="chip">Preparación y presentación de Tax Returns</span><span class="chip">Planificación y optimización tributaria</span><span class="chip">Cumplimiento normativo y soporte administrativo</span></div></div>
+      <div class="pillar reveal d2"><div class="pillar-top"><div class="pillar-num">III</div><div><h3>Estructuración en Estados Unidos</h3><div class="pd">Tu empresa formal, con la documentación que abre puertas.</div></div></div><div class="pillar-svcs"><span class="chip">Constitución y registro de empresas en EE. UU.</span><span class="chip">Formalización empresarial</span><span class="chip">Obtención de documentos corporativos</span><span class="chip">Mailbox comercial y dirección en EE. UU. para no residentes</span></div></div>
+      <div class="pillar reveal d3"><div class="pillar-top"><div class="pillar-num">IV</div><div><h3>Asesoría estratégica</h3><div class="pd">Un aliado en cada decisión, no solo en abril.</div></div></div><div class="pillar-svcs"><span class="chip">Asesoría financiera y estratégica para negocios</span><span class="chip">Acompañamiento a empresarios e inversionistas internacionales</span><span class="chip">Soporte permanente en la toma de decisiones</span></div></div>
+    </div>
+  </div>
+</section>
+<div class="divider"></div>
+
+<section class="sec process" id="proceso">
+  <div class="wrap">
+    <div class="sec-head"><div class="kicker reveal">Cómo trabajamos</div><h2 class="reveal d1">Un proceso claro, <span class="serif-i">sin fricción.</span></h2></div>
+    <div class="steps">
+      <div class="step reveal"><div class="step-n">Paso 01</div><h3>Diagnóstico</h3><p>Entendemos tu negocio, tus metas y tu situación fiscal en una consulta gratuita.</p></div>
+      <div class="step reveal d1"><div class="step-n">Paso 02</div><h3>Estructura</h3><p>Diseñamos y constituimos la estructura corporativa correcta para tu caso y mercado.</p></div>
+      <div class="step reveal d2"><div class="step-n">Paso 03</div><h3>Operación</h3><p>Llevamos tu contabilidad, libros e impuestos al día, con reportes que entiendes.</p></div>
+      <div class="step reveal d3"><div class="step-n">Paso 04</div><h3>Crecimiento</h3><p>Te acompañamos en cada decisión con asesoría financiera y estratégica continua.</p></div>
+    </div>
+  </div>
+</section>
+<div class="divider"></div>
+
+<section class="sec" id="nosotros">
+  <div class="wrap">
+    <div class="why-grid">
+      <div>
+        <div class="kicker reveal">Por qué LUROK</div>
+        <h2 class="reveal d1" style="margin-bottom:34px">Confiables, transparentes y <span class="serif-i">personalizados.</span></h2>
+        <div class="why-points">
+          <div class="why-point reveal d2"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L4 6v6c0 5 3.5 8 8 10 4.5-2 8-5 8-10V6z"/></svg></div><div><h3>Cumplimiento real, no improvisado</h3><p>Operas seguro y conforme a las regulaciones vigentes, sin sorpresas con el IRS.</p></div></div>
+          <div class="why-point reveal d3"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 010 20M12 2a15 15 0 000 20"/></svg></div><div><h3>Pensado para el empresario internacional</h3><p>Estructuras y mailbox comercial en EE. UU. incluso si no eres residente.</p></div></div>
+          <div class="why-point reveal d4"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg></div><div><h3>Un aliado, no un proveedor</h3><p>Soluciones a la medida y acompañamiento permanente en la toma de decisiones.</p></div></div>
+        </div>
+      </div>
+      <div class="stats reveal right d2">
+        <div class="stat"><div class="num" data-target="50">0</div><div class="lbl">Estados donde constituimos</div></div>
+        <div class="stat"><div class="num" data-target="360" data-suffix="°">0</div><div class="lbl">Cumplimiento normativo</div></div>
+        <div class="stat"><div class="num" data-target="100" data-suffix="%">0</div><div class="lbl">Procesos transparentes</div></div>
+        <div class="stat"><div class="num" data-static="24/7">24/7</div><div class="lbl">Acompañamiento al cliente</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec mv">
+  <div class="wrap">
+    <div class="mv-grid">
+      <div class="mv-card reveal"><div class="tag">Misión</div><p>Brindar soluciones empresariales, contables y tributarias de excelencia que optimicen tus operaciones, cumplan tus obligaciones fiscales y construyan estructuras corporativas sólidas para crecer.</p></div>
+      <div class="mv-card reveal d1"><div class="tag">Visión</div><p>Ser una firma de consultoría reconocida internacionalmente por la calidad de su servicio, la confianza de sus clientes y soluciones innovadoras que impulsen el desarrollo empresarial.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="cta-band" id="contacto">
+  <div class="aurora c1"></div><div class="aurora c2"></div>
+  <div class="wrap">
+    <h2 class="reveal">Conversemos sobre el <span class="serif-i shimmer">futuro de tu empresa.</span></h2>
+    <p class="reveal d1">Agenda una consulta gratuita y te mostramos, paso a paso, cómo estructurar y mantener tu negocio en regla en Estados Unidos.</p>
+    <div class="hero-cta reveal d2">
+      <a href="#" class="btn btn-gold" data-cta="agenda">Agenda tu consulta gratuita →</a>
+      <a href="#" class="btn btn-ghost" data-cta="whatsapp">Escríbenos por WhatsApp</a>
+    </div>
+    <div class="cta-note reveal d3">Consulta sin costo · Sin compromiso · Atención en español e inglés</div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a href="#top" class="logo"><svg viewBox="0 0 40 40" fill="none"><rect x="1" y="1" width="38" height="38" rx="3" stroke="#C9A961" stroke-width="1.3"/><path d="M13 11V29H27" stroke="#C9A961" stroke-width="1.6" stroke-linecap="square"/><path d="M27 11L20 20" stroke="#E6CF94" stroke-width="1.6" stroke-linecap="round"/></svg><b>LU<span>R</span>OK</b></a>
+        <p>Firma de consultoría empresarial, contable y tributaria. Soluciones integrales para emprendedores, inversionistas y compañías nacionales e internacionales.</p>
+      </div>
+      <div class="foot-col"><h4>Servicios</h4><a href="#servicios">Contabilidad &amp; finanzas</a><a href="#servicios">Impuestos &amp; planificación</a><a href="#servicios">Constitución en EE. UU.</a><a href="#servicios">Mailbox comercial</a><a href="#servicios">Asesoría estratégica</a></div>
+      <div class="foot-col"><h4>Contacto</h4><a href="#" data-cta="email">hola@lurokbusiness.com</a><a href="#" data-cta="phone">+1 (000) 000-0000</a><a href="#" data-cta="whatsapp">WhatsApp</a><a href="#contacto">Agenda una consulta</a></div>
+    </div>
+    <div class="foot-bottom"><span>© 2026 LUROK Business Group LLC. Todos los derechos reservados.</span><span>Consultoría · Contabilidad · Tributario · EE. UU.</span></div>
+  </div>
+</footer>
+
+<script>
+  // scroll progress + nav
+  const header=document.getElementById('header'),prog=document.getElementById('progress');
+  addEventListener('scroll',()=>{
+    header.classList.toggle('scrolled',scrollY>40);
+    const h=document.documentElement.scrollHeight-innerHeight;
+    prog.style.width=(scrollY/h*100)+'%';
+  });
+
+  // custom cursor
+  const cur=document.getElementById('cursor'),dot=document.getElementById('cursorDot');
+  let cx=0,cy=0,tx=0,ty=0;
+  addEventListener('mousemove',e=>{tx=e.clientX;ty=e.clientY;dot.style.left=tx+'px';dot.style.top=ty+'px';});
+  (function loop(){cx+=(tx-cx)*.18;cy+=(ty-cy)*.18;cur.style.left=cx+'px';cur.style.top=cy+'px';requestAnimationFrame(loop)})();
+  document.querySelectorAll('a,button,.chip,.pillar,.stat').forEach(el=>{
+    el.addEventListener('mouseenter',()=>cur.classList.add('big'));
+    el.addEventListener('mouseleave',()=>cur.classList.remove('big'));
+  });
+
+  // split headline into animated words
+  const title=document.getElementById('heroTitle');
+  (function(){
+    const walk=(node,frag)=>{
+      node.childNodes.forEach(n=>{
+        if(n.nodeType===3){
+          n.textContent.split(/(\s+)/).forEach(w=>{
+            if(w.trim()){const s=document.createElement('span');s.className='word';s.textContent=w;frag.appendChild(s);}
+            else frag.appendChild(document.createTextNode(w));
+          });
+        }else{
+          const clone=n.cloneNode(false);clone.className=(n.className||'')+' word';clone.textContent=n.textContent;frag.appendChild(clone);
+        }
+      });
+    };
+    const frag=document.createDocumentFragment();walk(title,frag);title.innerHTML='';title.appendChild(frag);
+    title.querySelectorAll('.word').forEach((w,i)=>w.style.animationDelay=(.15+i*.06)+'s');
+  })();
+
+  // reveal on scroll
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
+  document.querySelectorAll('.reveal:not(.in)').forEach(el=>io.observe(el));
+
+  // count up
+  const cio=new IntersectionObserver(es=>es.forEach(e=>{
+    if(!e.isIntersecting)return;const el=e.target;
+    if(el.dataset.static){cio.unobserve(el);return;}
+    const target=+el.dataset.target,suf=el.dataset.suffix||'';let cur=0;const step=Math.max(1,Math.ceil(target/50));
+    const t=setInterval(()=>{cur+=step;if(cur>=target){cur=target;clearInterval(t)}el.textContent=cur+suf;},20);
+    cio.unobserve(el);
+  }),{threshold:.5});
+  document.querySelectorAll('.num').forEach(el=>cio.observe(el));
+
+  // hero parallax on mouse
+  const heroBg=document.getElementById('heroBg'),layers=heroBg.querySelectorAll('[data-depth]');
+  heroBg.parentElement.addEventListener('mousemove',e=>{
+    const dx=(e.clientX/innerWidth-.5),dy=(e.clientY/innerHeight-.5);
+    layers.forEach(l=>{const d=parseFloat(l.dataset.depth);l.style.transform=`translate(${dx*40*d}px,${dy*40*d}px)`;});
+  });
+
+  // magnetic gold buttons
+  document.querySelectorAll('.btn-gold').forEach(b=>{
+    b.addEventListener('mousemove',e=>{const r=b.getBoundingClientRect();b.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.25}px,${(e.clientY-r.top-r.height/2)*.4}px)`;});
+    b.addEventListener('mouseleave',()=>b.style.transform='');
+  });
+
+  // duplicate marquee for seamless loop
+  const mq=document.querySelector('#marquee .track');mq.parentElement.appendChild(mq.cloneNode(true));
+
+  // particle field
+  const cv=document.getElementById('particles'),ctx=cv.getContext('2d');let ps=[],W,H;
+  function resize(){W=cv.width=innerWidth;H=cv.height=innerHeight;}
+  resize();addEventListener('resize',resize);
+  for(let i=0;i<60;i++)ps.push({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.6+.4,vx:(Math.random()-.5)*.25,vy:(Math.random()-.5)*.25,a:Math.random()*.5+.2});
+  (function draw(){
+    ctx.clearRect(0,0,W,H);
+    ps.forEach(p=>{
+      p.x+=p.vx;p.y+=p.vy;
+      if(p.x<0||p.x>W)p.vx*=-1;if(p.y<0||p.y>H)p.vy*=-1;
+      ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,7);ctx.fillStyle=`rgba(201,169,97,${p.a})`;ctx.fill();
+    });
+    requestAnimationFrame(draw);
+  })();
+</script>
+</body>
+</html>
